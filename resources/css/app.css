@@ -10,7 +10,7 @@ body {
 }
 
 .container {
-    max-width: 1200px; /* Шире для сетки карточек */
+    max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
@@ -24,7 +24,6 @@ h1 {
     margin-bottom: 30px;
 }
 
-/* Базовые карточки */
 .card {
     background: #fff;
     border-radius: 12px;
@@ -34,7 +33,6 @@ h1 {
     border: 1px solid #f1f5f9;
 }
 
-/* Поля ввода */
 label {
     display: block;
     margin-bottom: 5px;
@@ -63,7 +61,6 @@ input:focus, select:focus, textarea:focus {
     outline: none;
 }
 
-/* Кнопки */
 .btn {
     background-color: #007bff;
     color: white;
@@ -134,8 +131,6 @@ header nav a:hover {
 /* =========================================
    ГЛАВНАЯ СТРАНИЦА (KWORK-STYLE)
    ========================================= */
-
-/* Широкий баннер */
 .hero-wide {
     background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
     color: white;
@@ -164,7 +159,6 @@ header nav a:hover {
     opacity: 0.9;
 }
 
-/* Поиск внутри баннера */
 .hero-search {
     display: flex;
     gap: 10px;
@@ -214,7 +208,6 @@ header nav a:hover {
     white-space: nowrap;
 }
 
-/* Категории (горизонтальные таблетки) */
 .categories-row {
     display: flex;
     gap: 15px;
@@ -242,7 +235,6 @@ header nav a:hover {
     transform: translateY(-2px);
 }
 
-/* Сетка карточек заказов */
 .orders-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -310,9 +302,74 @@ header nav a:hover {
     font-size: 12px;
     color: #94a3b8;
 }
-/* Центрирование основного контента */
+
 main, .container, .content-wrapper {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ
+   ========================================= */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero-wide h1 {
+        font-size: 26px;
+    }
+    .hero-wide p {
+        font-size: 15px;
+    }
+    .hero-search {
+        flex-direction: column;
+        border-radius: 15px;
+        padding: 15px;
+    }
+    .hero-search input,
+    .hero-search select,
+    .hero-search .btn {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 5px;
+    }
+
+    .categories-row {
+        justify-content: center;
+    }
+    .category-pill {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .orders-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .profile-layout {
+        flex-direction: column;
+    }
+
+    div[style*="display: flex"] {
+        flex-direction: column !important;
+    }
+    div[style*="min-width: 300px"] {
+        min-width: 100% !important;
+    }
+    div[style*="max-width: 600px"] {
+        max-width: 100% !important;
+    }
 }

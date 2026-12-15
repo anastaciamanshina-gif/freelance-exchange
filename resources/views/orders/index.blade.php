@@ -34,16 +34,16 @@
         <!-- Сетка заказов -->
         <div class="orders-grid">
             @forelse($orders as $order)
-                <div class="order-card">
+                <div class="order-card" style="display: flex; flex-direction: column;">
                     <h3>{{ $order->title }}</h3>
                     <p class="order-category">{{ $order->category }}</p>
-                    <p class="order-desc">{{ Str::limit($order->description, 100) }}</p>
+                    <p class="order-desc" style="flex-grow: 1;">{{ Str::limit($order->description, 100) }}</p>
                     <div class="order-footer">
                         <span class="order-budget">{{ number_format($order->budget, 0, '', ' ') }} ₽</span>
                         <span class="order-user">{{ $order->user->fio }}</span>
                     </div>
                     @if(Auth::check() && Auth::user()->role === 'freelancer')
-                        <a href="{{ route('proposals.create', $order->id) }}" class="btn" style="width: 100%; margin-top: 15px; text-align: center;">Откликнуться</a>
+                        <a href="{{ route('proposals.create', $order->id) }}" class="btn" style="display: block; width: 100%; box-sizing: border-box; margin-top: 15px; text-align: center;">Откликнуться</a>
                     @endif
                 </div>
             @empty
